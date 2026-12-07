@@ -13,7 +13,7 @@ helpers are imported from it). Same Science Advances layout rules (2-column widt
        with a bracket; columns r, coverage of the ±2σ interval, RMSE, MAE and n. One diverging colormap for every
        column (red = worse, blue = better); each column has its own scale, shown by a key bar per metric. Bottom
        row: the retained glaciers pooled (recomputed with test_wgms_glaciers._metrics).
-  E    GLaMBIE 2020-2024: standardised residual z = (model - GLaMBIE) / sqrt(σ_model² + σ_GLaMBIE²) (1σ each),
+  E    GLaMBIE 2020-2023: standardised residual z = (model - GLaMBIE) / sqrt(σ_model² + σ_GLaMBIE²) (1σ each),
        all years of a region at the same x; reference lines at 0 and ±2.
 
 Inputs (Step 6 testing outputs):
@@ -276,6 +276,8 @@ def panel_glambie_z(ax) -> None:
     handles, labels = [], []
     for year, colour in YEAR_COLORS.items():
         s = p[p["year"] == year]
+        if s.empty:   # no test data that year (2024): no legend entry
+            continue
         ax.plot(s["num"], s["z"], "o", ms=3.0, mfc=colour, mec="white", mew=0.35, ls="none", zorder=3)
         handles.append(_marker(colour, "o"))
         labels.append(str(year))
